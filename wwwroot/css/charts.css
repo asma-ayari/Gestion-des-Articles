@@ -1,0 +1,47 @@
+﻿/* Chart.js Canvas Styling */
+.chart-canvas {
+    border-radius: var(--border-radius);
+}
+
+/* Legend Styling */
+.chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    font-size: 0.85rem;
+    color: var(--dark);
+}
+
+.legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 0.5rem;
+}
+
+/* Tooltip Styling */
+.chart-tooltip {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border: 1px solid #e3e6f0 !important;
+    border-radius: var(--border-radius) !important;
+    box-shadow: var(--shadow) !important;
+    padding: 0.75rem !important;
+}
+
+    .chart-tooltip .label {
+        font-weight: 600;
+        color: var(--dark);
+        margin-bottom: 0.25rem;
+    }
+
+    .chart-tooltip .value {
+        font-weight: 700;
+        color: var(--primary);
+    }

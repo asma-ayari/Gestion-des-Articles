@@ -1,0 +1,79 @@
+﻿@model WebApplication2.Models.Order
+@{
+    ViewData["Title"] = "Confirmation de commande";
+}
+<link rel="stylesheet" href="~/css/OrderConfirmation.css" />
+
+<div class="confirmation-container">
+    <div class="confirmation-header">
+        <div class="success-icon">✅</div>
+        <h1>Votre commande a été validée avec succès !</h1>
+        <p class="thank-you-message">
+            Merci pour votre achat, <strong>@Model.FirstName @Model.LastName</strong> !
+            Votre commande a bien été enregistrée.
+        </p>
+    </div>
+
+    <div class="order-details">
+        <h2>📋 Récapitulatif de votre commande</h2>
+        <div class="detail-row">
+            <span class="detail-label">Numéro de commande :</span>
+            <span class="detail-value">#@Model.Id</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Date :</span>
+            <span class="detail-value">@Model.OrderDate.ToString("dd/MM/yyyy à HH:mm")</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Montant total :</span>
+            <span class="detail-value">@Model.TotalAmount.ToString("F2") DNT</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Adresse de livraison :</span>
+            <span class="detail-value">@Model.Address</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Méthode de paiement :</span>
+            <span class="detail-value">@Model.PaymentMethod</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Statut :</span>
+            <span class="detail-value" style="color: #28a745;">@Model.Status</span>
+        </div>
+    </div>
+
+    <!-- Section des articles commandés -->
+    @if (Model.Items != null && Model.Items.Any())
+    {
+        <div class="order-items">
+            <h3>🛍️ Articles commandés</h3>
+            <div class="items-list">
+                @foreach (var item in Model.Items)
+                {
+                    <div class="item-row">
+                        <span class="item-name">@item.ProductName</span>
+                        <span class="item-quantity">x @item.Quantity</span>
+                        <span class="item-price">@((item.Price * item.Quantity).ToString("F2")) DNT</span>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+    <div class="confirmation-actions">
+        <a href="/" class="btn btn-primary">🏠 Retour à l'accueil</a>
+        <a href="/Products" class="btn btn-outline">🛒 Continuer mes achats</a>
+        <button onclick="window.print()" class="btn btn-secondary">🖨️ Imprimer cette confirmation</button>
+    </div>
+
+    <div class="additional-info">
+        <h3>📦 Prochaines étapes</h3>
+        <ul>
+            <li>Un email de confirmation a été envoyé à <strong>@Model.Email</strong></li>
+            <li>Délai de livraison estimé : 2-3 jours ouvrables</li>
+            <li>Pour toute question, contactez-nous au <strong>@Model.Phone</strong></li>
+        </ul>
+    </div>
+</div>
+
+<script src="~/js/OrderConfirmationn.js"></script>

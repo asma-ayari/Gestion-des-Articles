@@ -1,0 +1,39 @@
+﻿@model IEnumerable<WebApplication2.Models.Order>
+
+@{
+    ViewData["Title"] = "Mes Commandes";
+}
+
+<h1>Mes Commandes</h1>
+
+@if (Model.Any())
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Numéro</th>
+                <th>Date</th>
+                <th>Montant</th>
+                <th>Statut</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model)
+            {
+                <tr>
+                    <td>@order.Id</td>
+                    <td>@order.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@order.TotalAmount DNT</td>
+                    <td>Confirmée</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info">
+        <p>Aucune commande trouvée.</p>
+        <a href="@Url.Action("Index", "Home")" class="btn btn-primary">Continuer mes achats</a>
+    </div>
+}

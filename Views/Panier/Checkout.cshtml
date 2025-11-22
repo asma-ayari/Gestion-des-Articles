@@ -1,0 +1,199 @@
+﻿@model WebApplication2.ViewModels.OrderViewModel
+@{
+    ViewData["Title"] = "Finaliser la commande";
+}
+
+<link rel="stylesheet" href="~/css/Checkout.css" />
+
+<div class="checkout-container">
+    <div class="checkout-header">
+        <h1>Finaliser votre commande</h1>
+        <p>Vérifiez vos informations et confirmez votre achat</p>
+    </div>
+
+    <div class="checkout-content">
+        <!-- Section Formulaire -->
+        <div class="form-section">
+            <h3>Informations personnelles</h3>
+
+            <form asp-action="Checkout" asp-controller="Panier" method="post" class="checkout-form" id="checkoutForm">
+                @Html.AntiForgeryToken()
+
+                <div class="form-group">
+                    <label class="form-label">Prénom *</label>
+                    <input asp-for="FirstName" class="form-control" required>
+                    <span asp-validation-for="FirstName" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Nom *</label>
+                    <input asp-for="LastName" class="form-control" required>
+                    <span asp-validation-for="LastName" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email *</label>
+                    <input asp-for="Email" type="email" class="form-control" required>
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Téléphone</label>
+                    <input asp-for="Phone" class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Adresse de livraison *</label>
+                    <textarea asp-for="Address" class="form-control" rows="3" required></textarea>
+                    <span asp-validation-for="Address" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Méthode de paiement *</label>
+                    <select asp-for="PaymentMethod" class="form-control" required>
+                        <option value="">Choisissez un mode de paiement</option>
+                        <option value="PayPal">PayPal</option>
+                        <option value="Carte">Carte bancaire</option>
+                        <option value="EDinar">e-Dinar</option>
+                        <option value="Livraison">Paiement à la livraison</option>
+                    </select>
+                    <span asp-validation-for="PaymentMethod" class="text-danger"></span>
+                </div>
+
+                <!-- Section Montant -->
+                <div class="amount-section">
+                    <div class="amount-display">
+                        <span class="amount-label">Total à payer:</span>
+                        <span class="amount-value">@Model.TotalAmount.ToString("0.00") DNT</span>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-success btn-block" id="submitButton">
+                        Confirmer la commande - @Model.TotalAmount.ToString("0.00") DNT
+                    </button>
+                    <a href="/Panier" class="btn-outline btn-block">Retour au panier</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Section Panier (Dynamique) -->
+        <div class="cart-section">
+            <h3>Votre commande</h3>
+            <div class="cart-table">
+                <div class="cart-header">
+                    <div class="product-col">Produit</div>
+                    <div class="quantity-col">Quantité</div>
+                    <div class="price-col">Prix</div>
+                    <div class="total-col">Total</div>
+                </div>
+                <div class="cart-body">
+                    @if (Model.CartItems != null && Model.CartItems.Any())
+                    {
+                        @foreach (var item in Model.CartItems)
+                        {
+                            <div class="cart-item">
+                                <div class="product-col">@item.ProductName</div>
+                                <div class="quantity-col">@item.Quantity</div>
+                                <div class="price-col">@item.Price.ToString("0.00") DNT</div>
+                                <div class="total-col">@((item.Quantity * item.Price).ToString("0.00")) DNT</div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="cart-item">
+                            <div class="product-col" style="grid-column: 1 / -1; text-align: center;">
+                                Aucun article dans le panier
+                            </div>
+                        </div>
+                    }
+                </div>
+                <div class="cart-footer">
+                    <div class="total-amount">
+                        <span class="total-label">Total général:</span>
+                        <span class="total-value">@Model.TotalAmount.ToString("0.00") DNT</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script type="text/javascript">
+        document.addEventListener('DOMContentLoaded', function() {
+            var form = document.getElementById('checkoutForm');
+            var submitButton = document.getElementById('submitButton');
+            var originalButtonText = submitButton.textContent;
+
+            if (!form) {
+                return;
+            }
+
+            form.addEventListener('submit', function(e) {
+                if (!validateForm()) {
+                    e.preventDefault();
+                    alert('Veuillez remplir tous les champs obligatoires.');
+                    return false;
+                }
+
+                submitButton.disabled = true;
+                submitButton.textContent = 'Traitement en cours...';
+
+                setTimeout(function() {
+                    submitButton.disabled = false;
+                    submitButton.textContent = originalButtonText;
+                }, 5000);
+
+                return true;
+            });
+
+            var inputs = form.querySelectorAll('input, select, textarea');
+            inputs.forEach(function(input) {
+                input.addEventListener('blur', function() {
+                    validateField(this);
+                });
+            });
+
+            function validateForm() {
+                var isValid = true;
+                var selector = '[required]';
+                var requiredFields = form.querySelectorAll(selector);
+
+                requiredFields.forEach(function(field) {
+                    if (!validateField(field)) {
+                        isValid = false;
+                    }
+                });
+
+                return isValid;
+            }
+
+            function validateField(field) {
+                var value = field.value.trim();
+                var fieldName = field.getAttribute('name');
+                var isValid = true;
+
+                field.style.borderColor = '';
+
+                if (field.hasAttribute('required') && !value) {
+                    field.style.borderColor = 'red';
+                    isValid = false;
+                }
+
+                if (fieldName === 'Email' && value) {
+                    var emailPattern = /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/;
+                    if (!emailPattern.test(value)) {
+                        field.style.borderColor = 'red';
+                        isValid = false;
+                    }
+                }
+
+                return isValid;
+            }
+        });
+    </script>
+}

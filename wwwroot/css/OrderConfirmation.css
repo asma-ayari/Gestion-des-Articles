@@ -1,0 +1,309 @@
+﻿/* OrderConfirmation.css - Styles pour améliorer la page de confirmation */
+
+/* Style général de la page */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    margin: 0;
+}
+
+/* Container principal */
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Titre principal h1 */
+h1 {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 50px 40px;
+    margin: 0;
+    font-size: 32px;
+    text-align: center;
+    position: relative;
+}
+
+    /* Ajouter une icône de succès avant le titre */
+    h1::before {
+        content: "✓";
+        display: block;
+        width: 80px;
+        height: 80px;
+        background: white;
+        color: #667eea;
+        border-radius: 50%;
+        margin: 0 auto 20px;
+        font-size: 50px;
+        line-height: 80px;
+        font-weight: bold;
+        animation: scaleIn 0.6s ease-out;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+@keyframes scaleIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Paragraphe de remerciement */
+body > p {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 0 40px 40px;
+    margin: 0;
+    font-size: 16px;
+    text-align: center;
+}
+
+/* Section des détails de commande */
+.order-details {
+    padding: 40px;
+}
+
+    /* Titre h2 */
+    .order-details h2 {
+        color: #333;
+        font-size: 24px;
+        margin: 0 0 30px 0;
+        padding-bottom: 15px;
+        border-bottom: 3px solid #667eea;
+        position: relative;
+    }
+
+        .order-details h2::before {
+            content: "📋";
+            margin-right: 10px;
+        }
+
+/* Lignes de détails */
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+}
+
+    .detail-row:hover {
+        background: #e9ecef;
+        border-left-color: #667eea;
+        transform: translateX(5px);
+    }
+
+/* Labels */
+.detail-label {
+    font-weight: 600;
+    color: #555;
+    font-size: 16px;
+}
+
+/* Valeurs */
+.detail-value {
+    color: #333;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* Style spécifique pour le numéro de commande */
+.detail-row:first-of-type .detail-value {
+    background: #667eea;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+/* Style spécifique pour le montant total */
+.detail-row:nth-of-type(3) .detail-value {
+    font-size: 28px;
+    font-weight: bold;
+    color: #667eea;
+}
+
+/* Style spécifique pour l'adresse */
+.detail-row:last-of-type {
+    background: #fff3cd;
+    border-left-color: #ffc107;
+}
+
+    .detail-row:last-of-type .detail-label::before {
+        content: "🚚 ";
+    }
+
+/* Section d'informations supplémentaires (si vous voulez l'ajouter) */
+.additional-info {
+    background: #e3f2fd;
+    padding: 25px;
+    margin: 30px 40px 40px;
+    border-radius: 10px;
+    border-left: 4px solid #2196f3;
+}
+
+    .additional-info h3 {
+        color: #1976d2;
+        margin: 0 0 15px 0;
+        font-size: 18px;
+    }
+
+    .additional-info ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .additional-info li {
+        padding: 8px 0;
+        color: #555;
+        position: relative;
+        padding-left: 25px;
+    }
+
+        .additional-info li::before {
+            content: "✓";
+            color: #2196f3;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+/* Boutons d'action */
+.action-buttons {
+    padding: 0 40px 40px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    flex: 1;
+    min-width: 200px;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+    .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    }
+
+.btn-secondary {
+    background: white;
+    color: #667eea;
+    border: 2px solid #667eea;
+}
+
+    .btn-secondary:hover {
+        background: #667eea;
+        color: white;
+        transform: translateY(-3px);
+    }
+
+/* Responsive design */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        margin: 20px auto;
+    }
+
+    h1 {
+        font-size: 24px;
+        padding: 30px 20px;
+    }
+
+        h1::before {
+            width: 60px;
+            height: 60px;
+            font-size: 40px;
+            line-height: 60px;
+        }
+
+    body > p {
+        padding: 0 20px 30px;
+        font-size: 14px;
+    }
+
+    .order-details {
+        padding: 30px 20px;
+    }
+
+        .order-details h2 {
+            font-size: 20px;
+        }
+
+    .detail-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .detail-value {
+        width: 100%;
+        text-align: left;
+    }
+
+    .action-buttons {
+        padding: 0 20px 30px;
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+        min-width: auto;
+    }
+
+    .additional-info {
+        margin: 20px 20px 30px;
+        padding: 20px;
+    }
+}

@@ -1,0 +1,274 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- 1. MÉTA-DONNÉES + TITRE -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - WebApplication2</title>
+
+    <!-- 2. FEUILLES DE STYLE -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrappulse.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/WebApplication2.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/navbar.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+
+    <!-- Icons FontAwesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="border-bottom">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary px-3">
+
+            <!-- Zone gauche : Brand + Bouton catégories -->
+            <div class="d-flex align-items-center">
+                <a class="navbar-brand fw-bold me-3" asp-controller="Home" asp-action="Index">
+                    Gestion des articles
+                </a>
+
+                <button class="btn btn-outline-light btn-sm" id="toggleMenuBtn" aria-label="Catégories">
+                    <img src="~/images/mENU.jpg" alt="Catégories" style="height: 20px;">
+                </button>
+            </div>
+
+            <!-- Toggler mobile -->
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mainNavbar"
+                    aria-controls="mainNavbar"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- MENU PRINCIPAL -->
+            <div class="collapse navbar-collapse" id="mainNavbar">
+
+                <!-- Navigation centre -->
+                <ul class="navbar-nav mx-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Product" asp-action="Index">
+                            <i class="fas fa-box me-1"></i> Produits
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link position-relative" asp-controller="Panier" asp-action="Index">
+                            <i class="fas fa-shopping-cart me-1"></i> Mon Panier
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                0
+                            </span>
+                        </a>
+                    </li>
+
+                    <!-- Admin (uniquement rôle Admin) -->
+                    @if (SignInManager.IsSignedIn(User) && User.IsInRole("Admin"))
+                    {
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-cog me-1"></i> Administration
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="adminDropdown">
+                                <li><a class="dropdown-item" asp-controller="Admin" asp-action="CreateRole">Create Role</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" asp-controller="Admin" asp-action="ListRoles">List Roles</a></li>
+                            </ul>
+                        </li>
+                    }
+                </ul>
+
+                <!-- Zone utilisateur (droite) -->
+                <ul class="navbar-nav align-items-center">
+                    <!-- Recherche -->
+                    <li class="nav-item me-3">
+                        <form class="d-flex" asp-controller="Product" asp-action="Search" method="get">
+                            <input class="form-control form-control-sm" type="search" name="term" placeholder="Search" aria-label="Search">
+                            <button class="btn btn-sm btn-outline-light ms-1" type="submit">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </form>
+                    </li>
+
+                   
+
+                    <!-- Authentification -->
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                <span class="text-white">@User.Identity.Name</span>
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <span class="badge bg-warning text-dark ms-1">Admin</span>
+                                }
+                                else if (User.IsInRole("Manager"))
+                                {
+                                    <span class="badge bg-info ms-1">Manager</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success ms-1">User</span>
+                                }
+                                <i class="fas fa-user-circle text-white ms-2"></i>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        <i class="fas fa-user me-2"></i>Mon Profil
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        <i class="fas fa-history me-2"></i>Historique
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <form method="post" asp-controller="Account" asp-action="Logout" class="px-3">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger w-100">
+                                            <i class="fas fa-sign-out-alt me-1"></i> Logout
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Account" asp-action="Login">
+                                <i class="fas fa-sign-in-alt me-1"></i> Login
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Account" asp-action="Register">
+                                <i class="fas fa-user-plus me-1"></i> Register
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 4. CONTENU PRINCIPAL + MENU LATÉRAL -->
+    <div class="container-fluid mt-3">
+        <div class="row">
+            <!-- Menu latéral catégories (masqué par défaut) -->
+            <div class="col-md-2" id="sidebar" style="display: none;">
+                <p class="fw-bold">Catégories</p>
+                <ul class="list-group">
+                    @await Html.PartialAsync("_CategoriesMenu", ViewData["Categories"])
+                </ul>
+            </div>
+
+            <!-- Rendu des vues -->
+            <div class="col-md-12" id="mainContent">
+                <main role="main" class="pb-3">
+                    @RenderBody()
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. PIED DE PAGE -->
+    <footer class="border-top footer text-muted mt-4">
+        <div class="container text-center">
+            &copy; 2025 - WebApplication2
+        </div>
+    </footer>
+
+    <!-- 6. SCRIPTS -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <!-- 7. SCRIPT POUR LE MENU LATÉRAL -->
+    <script>
+        document.getElementById("toggleMenuBtn").addEventListener("click", function () {
+            const sidebar = document.getElementById("sidebar");
+            const mainContent = document.getElementById("mainContent");
+
+            if (sidebar.style.display === "none") {
+                sidebar.style.display = "block";
+                mainContent.classList.remove("col-md-12");
+                mainContent.classList.add("col-md-10");
+            } else {
+                sidebar.style.display = "none";
+                mainContent.classList.remove("col-md-10");
+                mainContent.classList.add("col-md-12");
+            }
+        });
+    </script>
+
+    <!-- Script pour le thème -->
+    <!-- Script pour le thème - VERSION CORRIGÉE -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const themeToggle = document.getElementById('themeToggle');
+            const body = document.body;
+
+            if (themeToggle) {
+                // Charger le thème sauvegardé
+                const savedTheme = localStorage.getItem('theme') || 'light';
+                if (savedTheme === 'dark') {
+                    body.classList.add('dark-theme');
+                    themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                }
+
+                // Gérer le clic sur le bouton
+                themeToggle.addEventListener('click', function() {
+                    body.classList.toggle('dark-theme');
+                    const icon = this.querySelector('i');
+
+                    if (body.classList.contains('dark-theme')) {
+                        icon.classList.replace('fa-moon', 'fa-sun');
+                        localStorage.setItem('theme', 'dark');
+                    } else {
+                        icon.classList.replace('fa-sun', 'fa-moon');
+                        localStorage.setItem('theme', 'light');
+                    }
+                });
+            }
+        });
+    </script>
+    <script>
+        // Toggle theme simple
+        document.getElementById('themeToggle')?.addEventListener('click', function() {
+            document.body.classList.toggle('dark-theme');
+            const icon = this.querySelector('i');
+            if (document.body.classList.contains('dark-theme')) {
+                icon.classList.replace('fa-moon', 'fa-sun');
+            } else {
+                icon.classList.replace('fa-sun', 'fa-moon');
+            }
+        });
+    </script>
+    <script>
+        // Redirection automatique si l'utilisateur est déjà connecté en tant qu'admin
+        document.addEventListener('DOMContentLoaded', function() {
+            // Vérifier si l'utilisateur est admin
+            fetch('/Account/IsAdmin')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.isAdmin) {
+                        window.location.href = '/Dashboard';
+                    }
+                })
+                .catch(error => console.log('Not authenticated or error'));
+        });
+    </script>
+</body>
+</html>
